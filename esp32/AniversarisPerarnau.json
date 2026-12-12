@@ -1,23 +1,24 @@
 {
   "version": 1,
-  "lastModified": 1704067200,
+  "lastModified": "2024-01-15-1",
   "events": [
     {
-      "type": "birthday",
-      "day": 6,
-      "month": 10,
-      "description": "Aniversari Maria",
-      "birthYear": 1960,
-      "saintName": "",
-      "fixedDay": true
+      "tipus": "birthday",
+      "dia": 6,
+      "mes": 10,
+      "descripcio": "Aniversari Maria",
+      "anyNaixement": 1960,
+      "nomSant": "Sant Jordi",
+      "diaFixe": true
     },
     {
-      "type": "feast", 
-      "day": 24,
-      "month": 9,
-      "description": "Festa major",
-      "saintName": "",
-      "fixedDay": false
+      "tipus": "birthday",
+      "dia": 12,
+      "mes": 12,
+      "descripcio": "Aniversari Manel",
+      "anyNaixement": 1952,
+      "nomSant": "Sant Jordi",
+      "diaFixe": true
     }
   ]
 }
