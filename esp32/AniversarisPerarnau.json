@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "lastModified": 1704067200,
+  "events": [
+    {
+      "type": "birthday",
+      "day": 6,
+      "month": 10,
+      "description": "Aniversari Maria",
+      "birthYear": 1960,
+      "saintName": "",
+      "fixedDay": true
+    },
+    {
+      "type": "feast", 
+      "day": 24,
+      "month": 9,
+      "description": "Festa major",
+      "saintName": "",
+      "fixedDay": false
+    }
+  ]
+}
