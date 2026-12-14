@@ -1,24 +1,9 @@
 {
-  "version": 2,
-  "lastModified": "2024-01-15-1",
+  "version": 1,
+  "lastModified": "2026-12-13-2",
   "events": [
-    {
-      "tipus": "birthday",
-      "dia": 6,
-      "mes": 10,
-      "descripcio": "Aniversari Maria",
-      "anyNaixement": 1960,
-      "nomSant": "Sant Jordi",
-      "diaFixe": true
-    },
-    {
-      "tipus": "birthday",
-      "dia": 12,
-      "mes": 12,
-      "descripcio": "Aniversari Manel",
-      "anyNaixement": 1952,
-      "nomSant": "Sant Jordi",
-      "diaFixe": true
-    }
+    {"tipus": "aniversari", "dia": 14, "mes": 12, "descripcio": "Maria",     "any": 1960},
+    {"tipus": "sant",       "dia": 23, "mes": 4,  "descripcio": "Sant Jordi"},
+    {"tipus": "event",      "dia": 14, "mes": 2,  "descripcio": "Casament",  "any": 1990}
   ]
 }
