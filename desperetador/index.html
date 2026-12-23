@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>desPEREtador · Manual d'ús</title>
+  <meta name="description" content="Manual d'ús complet del desPEREtador: posada en marxa, gestos sense contacte, pantalles, alarmes, interfície web, portal d'administració i resolució de problemes.">
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #18181b;
+      --ink-2: #52525b;
+      --ink-3: #71717a;
+      --border: #e4e4e7;
+      --accent: #0070f3;
+      --accent-soft: #eff6ff;
+      --screen-bg: #0b0f14;
+      --cyan: #00d2ff;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --pink: #db2777;
+      --pink-soft: #fdf2f8;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-soft);
+      padding: 0.15em 0.42em;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: #0f172a;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 249, 250, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--screen-bg);
+      box-shadow: inset 0 0 0 2px var(--cyan);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+    .nav-links a { color: var(--ink-2); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .hero h1 .pere { color: var(--accent); }
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--ink-2);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #005ad1; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { border-color: #cbd5e1; background: #fcfcfd; }
+
+    .hero-art {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .hero-art svg { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
+    .hero-specs {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      font-size: 0.79rem;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    section { padding: 34px 0; scroll-margin-top: 64px; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+    .section-head p { color: var(--ink-2); font-size: 0.98rem; max-width: 720px; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    /* Quick Start */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 999px;
+      background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step h3 { font-size: 1rem; margin-bottom: 6px; }
+    .step p { font-size: 0.89rem; color: var(--ink-2); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-top: 16px;
+    }
+    .callout strong { color: var(--ink); }
+    .callout.info { background: var(--accent-soft); border-color: #bfdbfe; color: #1e3a8a; }
+    .callout.tip { background: var(--green-soft); border-color: #bbf7d0; color: #14532d; }
+    .callout.warn { background: var(--amber-soft); border-color: #fde68a; color: #78350f; }
+    .callout-icon { font-size: 1.15rem; line-height: 1.3; flex-shrink: 0; }
+
+    /* Hardware Diagram (3 views) */
+    .hw-diagrams-3 {
+      display: grid;
+      grid-template-columns: 1.12fr 0.78fr 1.12fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .hw-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hw-box svg { width: 100%; height: auto; display: block; margin: 0 auto; }
+    .hw-box figcaption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 8px;
+    }
+    .legend {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 24px;
+    }
+    .legend li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.91rem; }
+    .pin {
+      width: 24px; height: 24px; border-radius: 999px;
+      background: var(--ink); color: #fff;
+      font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .pin.blue { background: var(--accent); }
+    .pin.amber { background: var(--amber); }
+    .legend small { display: block; color: var(--ink-2); font-size: 0.83rem; }
+
+    /* Golden rule banner */
+    .rule-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .rule-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .rule-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 700; flex-shrink: 0;
+    }
+    .rule-badge.s2 { background: var(--accent-soft); color: var(--accent); }
+    .rule-badge.s1 { background: var(--amber-soft); color: var(--amber); }
+    .rule-pill h3 { font-size: 1rem; margin-bottom: 2px; }
+    .rule-pill p { font-size: 0.87rem; color: var(--ink-2); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      background: var(--surface-soft);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag.s2 { background: var(--accent-soft); color: var(--accent); }
+    .tag.s1 { background: var(--amber-soft); color: var(--amber); }
+    .tag.btn-tag { background: var(--surface-soft); color: var(--ink-2); border: 1px solid var(--border); }
+    .tag.both { background: var(--pink-soft); color: var(--pink); }
+
+    /* Distance bar */
+    .dist-bar-wrap { margin-top: 14px; }
+    .dist-bar {
+      display: grid;
+      grid-template-columns: 12fr 18fr 10fr;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0 6px;
+    }
+    .dist-near { background: #22c55e; }
+    .dist-far { background: #f59e0b; }
+    .dist-out { background: #e2e8f0; }
+    .dist-labels {
+      display: grid;
+      grid-template-columns: 12fr 18fr 10fr;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+    }
+
+    /* Screens Grid */
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+    }
+    .screen-thumb {
+      width: 78px; height: 78px; border-radius: 10px;
+      background: var(--screen-bg);
+      border: 2px solid #27272a;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .screen-thumb svg { width: 100%; height: 100%; display: block; }
+    .screen-body h3 {
+      font-size: 0.99rem; margin-bottom: 3px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .screen-num {
+      font-size: 0.72rem; color: var(--ink-3); font-weight: 600;
+      background: var(--surface-soft); padding: 1px 6px; border-radius: 999px;
+    }
+    .screen-body p { font-size: 0.87rem; color: var(--ink-2); line-height: 1.5; }
+    .screen-meta { margin-top: 6px; font-size: 0.78rem; color: var(--ink-3); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-2);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Mood chips */
+    .moods { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .mood {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.81rem; background: var(--surface-soft);
+      border: 1px solid var(--border); padding: 4px 10px;
+      border-radius: 999px; color: var(--ink-2);
+    }
+    .swatch { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+
+    /* Dual Web / Portal Comparison */
+    .mode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mode-card.daily { border-top: 4px solid var(--accent); }
+    .mode-card.admin { border-top: 4px solid #0f172a; }
+    .mode-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .mode-badge.daily { background: var(--accent-soft); color: var(--accent); }
+    .mode-badge.admin { background: var(--surface-soft); color: #0f172a; border: 1px solid var(--border); }
+    .mode-url {
+      background: #0f172a;
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 9px;
+      text-align: center;
+    }
+    .mode-card ul { padding-left: 19px; font-size: 0.91rem; color: var(--ink-2); display: grid; gap: 6px; }
+
+    .compare-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 600; font-size: 0.96rem; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between;
+      align-items: center; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.25rem; font-weight: 400; color: var(--ink-3); line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p, details ol { margin-top: 10px; font-size: 0.92rem; color: var(--ink-2); }
+    details ol { padding-left: 20px; display: grid; gap: 5px; }
+
+    /* Footer */
+    footer {
+      margin-top: 40px; padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-3); font-size: 0.86rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; gap: 28px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .hw-diagrams-3 { grid-template-columns: 1fr 1fr; }
+      .grid-5 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .steps, .grid-2, .rule-banner, .legend, .hw-diagrams-3 { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; font-size: 0.84rem; }
+      .card, .mode-card { padding: 18px; }
+    }
+
+    @media print {
+      .topbar, .hero-actions, .tabs { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 16px; }
+      body { background: #fff; font-size: 10pt; }
+      .card, .step, .screen-card, .mode-card, details { box-shadow: none; break-inside: avoid; }
+      details p, details ol { display: block !important; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inici">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>desPEREtador · Manual</span>
+      </a>
+      <nav class="nav-links" aria-label="Seccions del manual">
+        <a href="#posada-en-marxa">Inici ràpid</a>
+        <a href="#parts">Parts</a>
+        <a href="#gestos">Gestos</a>
+        <a href="#pantalles">Pantalles</a>
+        <a href="#web">Web i Portal</a>
+        <a href="#problemes">Ajuda</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="inici">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Manual d'ús · Versió 3</span>
+        <h1>des<span class="pere">PERE</span>tador</h1>
+        <p class="lead">
+          Un despertador i mascota interactiva que es controla <strong>sense tocar-lo</strong> gràcies a dos sensors làser superiors. Mostra l'hora, el temps de Sabadell i Campelles, la temperatura interior, la fase de la lluna, el calendari d'esdeveniments i inclou un joc de naus.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#posada-en-marxa">Comença en 1 minut</a>
+          <a class="btn btn-secondary" href="manual-impres-a4-diptic.pdf" target="_blank" rel="noopener">Versió impresa (PDF A4)</a>
+          <a class="btn btn-secondary" href="manual-impres-a5.pdf" target="_blank" rel="noopener">Fullet A5 (PDF)</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <!-- Vista frontal: dos sensors mirant amunt (S2 esquerra blau, S1 dreta taronja), frontal net -->
+        <svg viewBox="0 0 300 220" role="img" aria-label="Il·lustració frontal del desPEREtador">
+          <ellipse cx="150" cy="196" rx="116" ry="11" fill="#e2e8f0"/>
+          <!-- Dos sensors superiors mirant amunt -->
+          <rect x="64" y="31" width="30" height="8" rx="3" fill="#0070f3"/>
+          <rect x="206" y="31" width="30" height="8" rx="3" fill="#d97706"/>
+          <!-- Petits feixos suaus cap amunt -->
+          <path d="M72,26 L79,16 L86,26" fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M214,26 L221,16 L228,26" fill="none" stroke="#fcd34d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Pota esquerra (BME280 ventilada) -->
+          <rect x="44" y="158" width="44" height="34" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="53" y="167" width="4" height="16" rx="2" fill="#475569"/>
+          <rect x="64" y="167" width="4" height="16" rx="2" fill="#475569"/>
+          <rect x="75" y="167" width="4" height="16" rx="2" fill="#475569"/>
+          <!-- Pota dreta (Buzzer) -->
+          <rect x="206" y="158" width="50" height="34" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="231" cy="175" r="9" fill="#334155"/>
+          <circle cx="231" cy="175" r="4.5" fill="#0f172a"/>
+          <!-- Cos principal net (sense forats al frontal) -->
+          <rect x="26" y="38" width="248" height="128" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="30" y="42" width="240" height="8" rx="4" fill="#f1f5f9"/>
+          <!-- Marc i pantalla ST7789 240x240 -->
+          <rect x="100" y="53" width="100" height="100" rx="9" fill="#1e293b"/>
+          <rect x="105" y="58" width="90" height="90" rx="6" fill="#0b0f14"/>
+          <!-- Ulls cian -->
+          <rect x="117" y="81" width="27" height="36" rx="9" fill="#00dcff"/>
+          <rect x="156" y="81" width="27" height="36" rx="9" fill="#00dcff"/>
+          <rect x="121" y="85" width="7" height="7" rx="3" fill="#ffffff" opacity="0.5"/>
+          <rect x="160" y="85" width="7" height="7" rx="3" fill="#ffffff" opacity="0.5"/>
+          <text x="150" y="137" text-anchor="middle" font-size="8" font-family="sans-serif" fill="#64748b">07:30 · Bon dia</text>
+        </svg>
+        <div class="hero-specs">
+          <span><strong>120 × 68 × 64 mm</strong></span>
+          <span>Pantalla 240×240</span>
+          <span>2 sensors superiors</span>
+          <span>USB-C lateral</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSADA EN MARXA -->
+    <section id="posada-en-marxa">
+      <div class="section-head">
+        <h2>Posada en marxa ràpida</h2>
+        <p>En quatre passos tens el desPEREtador connectat, sincronitzat amb l'hora exacta i a punt per fer servir.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Endolla'l</h3>
+          <p>Connecta un cable <strong>USB-C</strong> (5 V) al port vertical de la <strong>cara esquerra</strong> (a tocar del darrera). Veuràs <em>«Iniciant...»</em> a la pantalla.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Obre el portal</h3>
+          <p>La primera vegada s'obre sol el <strong>portal d'administració</strong>. Connecta el mòbil a la xarxa Wi-Fi <code>Mascota</code> (o el nom que mostri la pantalla).</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Configura el Wi-Fi</h3>
+          <p>Obre <code>192.168.4.1</code>, tria la teva xarxa Wi-Fi (<strong>2,4 GHz</strong>), posa la contrasenya i defineix una <strong>contrasenya per a la web</strong> (mín. 6 caràcters).</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>Desa i llest</h3>
+          <p>Prem <strong>«Desa i reinicia»</strong>. En uns segons sincronitzarà l'hora, el temps i el calendari. Ja pots passar la mà sobre els sensors!</p>
+        </div>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">💡</span>
+        <div><strong>Consell de col·locació:</strong> deixa uns <strong>30 cm lliures per sobre</strong> del desPEREtador perquè cap prestatge o làmpada interfereixi amb els sensors superiors. El rellotge intern conserva l'hora encara que s'envagi la llum o el Wi-Fi.</div>
+      </div>
+    </section>
+
+    <!-- PARTS DEL DESPERTADOR -->
+    <section id="parts">
+      <div class="section-head">
+        <h2>Parts, sensors i connexions</h2>
+        <p>Tots dos sensors miren <strong>cap amunt</strong> i el port d'alimentació USB-C és a la <strong>cara esquerra</strong>, posat en vertical a tocar de la part posterior.</p>
+      </div>
+      <div class="card">
+        <div class="hw-diagrams-3">
+          <!-- FRONTAL -->
+          <figure class="hw-box">
+            <svg viewBox="0 0 220 156" aria-label="Vista frontal esquemàtica">
+              <!-- Potes -->
+              <rect x="28" y="114" width="32" height="24" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="35" y="120" width="3" height="12" rx="1" fill="#475569"/>
+              <rect x="42" y="120" width="3" height="12" rx="1" fill="#475569"/>
+              <rect x="49" y="120" width="3" height="12" rx="1" fill="#475569"/>
+              <rect x="154" y="114" width="38" height="24" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <circle cx="173" cy="126" r="6" fill="#334155"/>
+              <!-- Sensors superiors mirant amunt -->
+              <rect x="42" y="23" width="24" height="6" rx="2" fill="#0070f3"/>
+              <rect x="154" y="23" width="24" height="6" rx="2" fill="#d97706"/>
+              <!-- Cos -->
+              <rect x="16" y="29" width="188" height="89" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <!-- Pantalla -->
+              <rect x="75" y="39" width="70" height="70" rx="6" fill="#0b0f14"/>
+              <rect x="86" y="58" width="18" height="24" rx="6" fill="#00dcff"/>
+              <rect x="116" y="58" width="18" height="24" rx="6" fill="#00dcff"/>
+              <!-- Callouts -->
+              <circle cx="110" cy="13" r="9" fill="#18181b"/><text x="110" y="16.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+              <line x1="110" y1="22" x2="110" y2="39" stroke="#18181b" stroke-width="1.2"/>
+              <circle cx="54" cy="13" r="9" fill="#0070f3"/><text x="54" y="16.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">2</text>
+              <circle cx="166" cy="13" r="9" fill="#d97706"/><text x="166" y="16.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">3</text>
+              <circle cx="14" cy="140" r="9" fill="#18181b"/><text x="14" y="143.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">4</text>
+              <line x1="21" y1="135" x2="29" y2="128" stroke="#18181b" stroke-width="1.2"/>
+              <circle cx="206" cy="140" r="9" fill="#18181b"/><text x="206" y="143.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">5</text>
+              <line x1="199" y1="135" x2="191" y2="128" stroke="#18181b" stroke-width="1.2"/>
+            </svg>
+            <figcaption>Vista frontal (pantalla)</figcaption>
+          </figure>
+
+          <!-- LATERAL ESQUERRA -->
+          <figure class="hw-box">
+            <svg viewBox="0 0 156 156" aria-label="Vista lateral esquerra amb port USB-C vertical enganxat al darrera">
+              <!-- Etiquetes orientació -->
+              <text x="28" y="19" font-size="7.5" fill="#94a3b8" font-weight="600">← Darrera</text>
+              <text x="128" y="19" text-anchor="end" font-size="7.5" fill="#94a3b8" font-weight="600">Davant →</text>
+              <!-- Sensor 2 superior -->
+              <rect x="68" y="23" width="22" height="6" rx="2" fill="#0070f3"/>
+              <!-- Pota esquerra ventilada -->
+              <rect x="78" y="114" width="38" height="24" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="86" y="120" width="3" height="12" rx="1" fill="#475569"/>
+              <rect x="95" y="120" width="3" height="12" rx="1" fill="#475569"/>
+              <rect x="104" y="120" width="3" height="12" rx="1" fill="#475569"/>
+              <!-- Cos lateral (68 mm fons) -->
+              <rect x="24" y="29" width="108" height="89" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <!-- Port USB-C VERTICAL enganxat a la cara del darrera -->
+              <rect x="33" y="61" width="11" height="27" rx="5" fill="#334155"/>
+              <rect x="36.5" y="65" width="4" height="19" rx="1.5" fill="#0b0f14"/>
+              <text x="51" y="77" font-size="7.5" font-weight="700" fill="#475569">USB-C</text>
+              <!-- Callout 7 -->
+              <circle cx="38.5" cy="140" r="9" fill="#18181b"/><text x="38.5" y="143.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">7</text>
+              <line x1="38.5" y1="131" x2="38.5" y2="91" stroke="#18181b" stroke-width="1.2"/>
+            </svg>
+            <figcaption>Lateral esquerra</figcaption>
+          </figure>
+
+          <!-- POSTERIOR -->
+          <figure class="hw-box">
+            <svg viewBox="0 0 220 156" aria-label="Vista posterior esquemàtica">
+              <!-- Potes -->
+              <rect x="28" y="114" width="38" height="24" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <rect x="160" y="114" width="32" height="24" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+              <!-- Sensors superiors -->
+              <rect x="42" y="23" width="24" height="6" rx="2" fill="#d97706"/>
+              <rect x="154" y="23" width="24" height="6" rx="2" fill="#0070f3"/>
+              <!-- Cos posterior (sense USB) -->
+              <rect x="16" y="29" width="188" height="89" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <!-- Reixes ventilació ESP32 -->
+              <g fill="#94a3b8">
+                <rect x="34" y="43" width="3" height="20" rx="1"/>
+                <rect x="42" y="43" width="3" height="20" rx="1"/>
+                <rect x="50" y="43" width="3" height="20" rx="1"/>
+                <rect x="58" y="43" width="3" height="20" rx="1"/>
+              </g>
+              <!-- Botó BOOT -->
+              <circle cx="52" cy="88" r="6" fill="#334155"/>
+              <text x="52" y="75" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">BOOT</text>
+              <text x="128" y="76" text-anchor="middle" font-size="9" fill="#94a3b8">Part posterior</text>
+              <!-- Indicació USB a la vora dreta de la vista posterior (= lateral esquerra real) -->
+              <line x1="204" y1="62" x2="204" y2="88" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+              <text x="195" y="101" text-anchor="end" font-size="6.8" fill="#64748b">USB al lateral →</text>
+              <!-- Callout 6 -->
+              <circle cx="28" cy="140" r="9" fill="#18181b"/><text x="28" y="143.5" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">6</text>
+              <line x1="33" y1="132" x2="49" y2="95" stroke="#18181b" stroke-width="1.2"/>
+            </svg>
+            <figcaption>Vista posterior</figcaption>
+          </figure>
+        </div>
+
+        <ul class="legend">
+          <li><span class="pin">1</span><div><strong>Pantalla a color (240 × 240)</strong><small>Mostra la mascota, l'hora, el temps, la lluna, el calendari, l'ambient interior i el joc. S'atenua sola sense moviment.</small></div></li>
+          <li><span class="pin blue">2</span><div><strong>Sensor 2 · Esquerra (mirant amunt)</strong><small>Endavant, atura l'alarma, entra a editar alarmes, obre el portal a <em>Ajustos</em> i controla la nau.</small></div></li>
+          <li><span class="pin amber">3</span><div><strong>Sensor 1 · Dreta (mirant amunt)</strong><small>Enrere, ajorna l'alarma, pausa/surt del joc i canvia de camp o desa quan edites alarmes.</small></div></li>
+          <li><span class="pin">4</span><div><strong>Pota ventilada (BME280)</strong><small>Allotja el sensor de temperatura, humitat i pressió interior, aïllat de l'escalfor de l'electrònica.</small></div></li>
+          <li><span class="pin">5</span><div><strong>Pota acústica (Buzzer)</strong><small>Emet les melodies d'alarma i els efectes sonors del joc.</small></div></li>
+          <li><span class="pin">6</span><div><strong>Botó <code>BOOT</code> (darrera)</strong><small>Alternativa física als sensors: clic curt, llarg (1,5 s) o molt llarg (5 s) per obrir el portal.</small></div></li>
+          <li><span class="pin">7</span><div><strong>Port USB-C (lateral esquerra)</strong><small>Posat en vertical i enganxat a la cara del darrera. Alimentació contínua de 5 V.</small></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GESTOS -->
+    <section id="gestos">
+      <div class="section-head">
+        <h2>Com es controla: gestos i botó</h2>
+        <p>Tots dos sensors estan a la part superior mirant cap amunt i detecten la mà fins a 30 cm. Amb una sola regla en tens prou.</p>
+      </div>
+
+      <div class="rule-banner">
+        <div class="rule-pill">
+          <div class="rule-badge s2">↑</div>
+          <div>
+            <h3>Sensor 2 (esquerra) = Endavant / Acció</h3>
+            <p>Pantalla següent · Atura l'alarma · Edita · Obre el portal a <em>Ajustos</em></p>
+          </div>
+        </div>
+        <div class="rule-pill">
+          <div class="rule-badge s1">←</div>
+          <div>
+            <h3>Sensor 1 (dreta) = Enrere / Sortir</h3>
+            <p>Pantalla anterior · Ajorna l'alarma · Pausa/surt del joc · Desa en editar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <p style="font-size: 0.92rem; color: var(--ink-2);">
+          <strong>Dos tipus de moviment:</strong> un <strong>«toc»</strong> és passar la mà ràpid (&lt; 0,6 s) a menys de <strong>12 cm</strong> sobre el sensor.
+          <strong>«Mantenir»</strong> és deixar-la quieta <strong>1,2 s</strong>. Si la mateixa mà tapa tots dos sensors alhora, només compta el més proper.
+        </p>
+        <div class="dist-bar-wrap">
+          <div class="dist-bar" aria-hidden="true">
+            <div class="dist-near"></div>
+            <div class="dist-far"></div>
+            <div class="dist-out"></div>
+          </div>
+          <div class="dist-labels">
+            <span><strong>0 – 12 cm · Prop</strong> (gestos normals)</span>
+            <span><strong>12 – 30 cm · Lluny</strong> (camp anterior en editar)</span>
+            <span><strong>&gt; 30 cm · Fora</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Modes de control">
+        <button class="tab-btn active" type="button" data-tab="tab-normal">Navegació normal</button>
+        <button class="tab-btn" type="button" data-tab="tab-alarma">Quan sona l'alarma</button>
+        <button class="tab-btn" type="button" data-tab="tab-edicio">Editar alarmes</button>
+        <button class="tab-btn" type="button" data-tab="tab-joc">Joc de la nau</button>
+      </div>
+
+      <div class="card">
+        <div class="tab-panel active" id="tab-normal">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Gest o botó</th><th>Acció</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag s2">Toc S2 · Esquerra</span> o <span class="tag btn-tag">BOOT curt</span></td><td>Passa a la <strong>pantalla següent</strong></td></tr>
+                <tr><td><span class="tag s1">Toc S1 · Dreta</span></td><td>Torna a la <strong>pantalla anterior</strong></td></tr>
+                <tr><td><span class="tag s2">Mantenir S2 · Esquerra (1,2 s)</span></td><td>A <em>Alarmes</em>: <strong>entra a editar</strong> · A <em>Ajustos</em>: <strong>obre el portal d'administració</strong></td></tr>
+                <tr><td><span class="tag both">Mà quieta · 0,7 s</span></td><td>A la pantalla d'<em>Ulls</em>: <strong>acaricia la mascota</strong> (cors roses!)</td></tr>
+                <tr><td><span class="tag btn-tag">BOOT llarg · 1,5–5 s</span></td><td>Salta directament a la pantalla <strong>Ajustos</strong></td></tr>
+                <tr><td><span class="tag btn-tag">BOOT molt llarg · 5 s</span></td><td>Obre el <strong>portal d'administració</strong> des de qualsevol pantalla</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-alarma">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Gest o botó</th><th>Acció</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag s1">Toc S1 · Dreta</span> o <span class="tag btn-tag">BOOT curt</span></td><td><strong>Ajorna (Snooze)</strong> 5 minuts (màxim 3 ajornaments seguits)</td></tr>
+                <tr><td><span class="tag s2">Toc S2 · Esquerra</span>, <span class="tag both">Mantenir un sensor</span> o <span class="tag btn-tag">BOOT llarg</span></td><td><strong>Atura</strong> l'alarma fins al pròxim dia programat</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout warn" style="margin-top: 14px;">
+            <span class="callout-icon">⏰</span>
+            <div>Si ningú respon en <strong>2 minuts</strong>, l'alarma s'ajorna automàticament 5 minuts. Passat el 3r ajornament, s'atura sola.</div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-edicio">
+          <p style="font-size: 0.9rem; color: var(--ink-2); margin-bottom: 12px;">
+            Entra-hi anant a la pantalla <strong>Alarmes</strong> i mantenint el <strong>Sensor 2 (esquerra)</strong> 1,2 s. Cada alarma té 10 camps: <code>ON/OFF</code>, <code>hora</code>, <code>minuts</code> i dies <code>L M X J V S G</code>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Gest o botó</th><th>Acció</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag s1">S1 · Dreta PROP (&lt;12 cm)</span> o <span class="tag btn-tag">BOOT curt</span></td><td>Passa al <strong>camp següent</strong></td></tr>
+                <tr><td><span class="tag s1">S1 · Dreta LLUNY (12–30 cm)</span></td><td>Torna al <strong>camp anterior</strong></td></tr>
+                <tr><td><span class="tag s2">Toc S2 · Esquerra</span></td><td><strong>Canvia el valor</strong> (ON/OFF i dies alternen; hores i minuts sumen +1)</td></tr>
+                <tr><td><span class="tag s2">Mantenir S2 · Esquerra</span></td><td>Avança de pressa (els minuts salten de <strong>5 en 5</strong> passats 1,5 s)</td></tr>
+                <tr><td><span class="tag s1">Mantenir S1 · Dreta (1,2 s)</span> o <span class="tag btn-tag">BOOT llarg</span></td><td><strong>Desa i surt</strong> (també surt sol després de 60 s sense tocar res)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-joc">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Gest o botó</th><th>Acció</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag s2">Mantenir S2 · Esquerra (2 s)</span></td><td><strong>Comença</strong> o <strong>reinicia</strong> la partida</td></tr>
+                <tr><td><span class="tag s2">Mà sobre S2 · Esquerra (4–26 cm)</span></td><td>Controla l'<strong>alçada de la nau</strong> (més amunt la mà = més amunt la nau)</td></tr>
+                <tr><td><span class="tag s1">Toc S1 · Dreta</span> o <span class="tag btn-tag">BOOT curt</span></td><td><strong>Pausa / continua</strong> la partida</td></tr>
+                <tr><td><span class="tag s1">Mantenir S1 · Dreta (1,2 s)</span> o <span class="tag btn-tag">BOOT llarg</span></td><td><strong>Surt</strong> del joc</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout tip" style="margin-top: 14px;">
+            <span class="callout-icon">🎮</span>
+            <div>Tens <strong>3 vides</strong> i 1,6 s d'invulnerabilitat després de cada cop. Si retires la mà 8 s es posa en pausa sola; als 30 s en pausa surt del joc. El rècord queda desat a la memòria!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLES -->
+    <section id="pantalles">
+      <div class="section-head">
+        <h2>Les 10 pantalles del desPEREtador</h2>
+        <p>Pots recórrer-les manualment o deixar que vagin rotant soles (per defecte cada 12 s). Des de la interfície web pots activar o desactivar cadascuna i triar quines entren a la rotació (el <em>Rellotge</em> sempre queda actiu).</p>
+      </div>
+
+      <div class="grid-5">
+        <!-- 1. Ulls -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80"><rect x="13" y="21" width="22" height="32" rx="7" fill="#00dcff"/><rect x="45" y="21" width="22" height="32" rx="7" fill="#00dcff"/></svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">1</span> Mascota (Ulls)</h3>
+            <p>Expressa emocions, parpelleja i mira cap als costats. Si deixes la mà quieta sobre un sensor s'alegra; si l'acaricies surten cors roses.</p>
+            <div class="moods">
+              <span class="mood"><span class="swatch" style="background:#00dcff"></span>Normal</span>
+              <span class="mood"><span class="swatch" style="background:#22c55e"></span>Contenta</span>
+              <span class="mood"><span class="swatch" style="background:#ec4899"></span>Carícia</span>
+              <span class="mood"><span class="swatch" style="background:#3b82f6"></span>Adormida (23–07 h)</span>
+              <span class="mood"><span class="swatch" style="background:#ef4444"></span>Alarma</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Rellotge -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <circle cx="72" cy="8" r="3" fill="#22c55e"/>
+              <text x="40" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="sans-serif">07:30</text>
+              <text x="40" y="42" text-anchor="middle" font-size="7" fill="#facc15" font-family="sans-serif">Dilluns</text>
+              <line x1="12" y1="50" x2="68" y2="50" stroke="#475569" stroke-width="1"/>
+              <text x="40" y="61" text-anchor="middle" font-size="6" fill="#00dcff" font-family="sans-serif">Propera alarma</text>
+              <text x="40" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#fb923c" font-family="sans-serif">Demà 07:00</text>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">2</span> Rellotge <span class="tag btn-tag">Sempre activa</span></h3>
+            <p>Hora gran amb segons, dia de la setmana, data completa i la <strong>propera alarma activa</strong> (o fins a quina hora està ajornada). El punt de dalt a la dreta indica Wi-Fi (verd = connectat, vermell = desconnectat).</p>
+          </div>
+        </article>
+
+        <!-- 3. Alarmes -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <text x="40" y="12" text-anchor="middle" font-size="7" font-weight="700" fill="#00dcff" font-family="sans-serif">ALARMES</text>
+              <text x="8" y="27" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">07:00</text><text x="68" y="27" text-anchor="end" font-size="7" font-weight="700" fill="#22c55e" font-family="sans-serif">ON</text>
+              <g fill="#22c55e"><rect x="8" y="31" width="7" height="6" rx="1.5"/><rect x="17" y="31" width="7" height="6" rx="1.5"/><rect x="26" y="31" width="7" height="6" rx="1.5"/><rect x="35" y="31" width="7" height="6" rx="1.5"/><rect x="44" y="31" width="7" height="6" rx="1.5"/></g>
+              <g fill="none" stroke="#475569" stroke-width="0.8"><rect x="53" y="31" width="7" height="6" rx="1.5"/><rect x="62" y="31" width="7" height="6" rx="1.5"/></g>
+              <text x="8" y="53" font-size="9" font-weight="700" fill="#fff" font-family="sans-serif">09:30</text><text x="68" y="53" text-anchor="end" font-size="7" font-weight="700" fill="#22c55e" font-family="sans-serif">ON</text>
+              <text x="8" y="70" font-size="9" font-weight="700" fill="#64748b" font-family="sans-serif">12:00</text><text x="68" y="70" text-anchor="end" font-size="7" font-weight="700" fill="#ef4444" font-family="sans-serif">OFF</text>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">3</span> Alarmes</h3>
+            <p>Mostra les <strong>3 alarmes</strong> amb la seva hora, estat (ON/OFF) i dies de la setmana (<code>L M X J V S G</code>). Mantén el <strong>Sensor 2 (esquerra)</strong> 1,2 s per editar-les aquí mateix.</p>
+            <div class="screen-meta">Per defecte: 07:00 (Dl–Dv) · 09:30 (Ds–Dg) · 12:00 (OFF)</div>
+          </div>
+        </article>
+
+        <!-- 4 i 5. Temps -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <text x="40" y="12" text-anchor="middle" font-size="7" font-weight="700" fill="#00dcff" font-family="sans-serif">Sabadell</text>
+              <text x="40" y="23" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="sans-serif">Ara 18.4 °C</text>
+              <line x1="8" y1="28" x2="72" y2="28" stroke="#475569" stroke-width="0.8"/>
+              <line x1="40" y1="31" x2="40" y2="74" stroke="#475569" stroke-width="0.8"/>
+              <text x="22" y="38" text-anchor="middle" font-size="6" fill="#fb923c" font-family="sans-serif">AVUI</text>
+              <circle cx="22" cy="50" r="5" fill="#facc15"/>
+              <text x="22" y="65" text-anchor="middle" font-size="6" fill="#facc15" font-family="sans-serif">21° / 11°</text>
+              <text x="22" y="73" text-anchor="middle" font-size="5.5" fill="#60a5fa" font-family="sans-serif">10%</text>
+              <text x="58" y="38" text-anchor="middle" font-size="6" fill="#fb923c" font-family="sans-serif">DEMÀ</text>
+              <rect x="49" y="47" width="18" height="7" rx="3.5" fill="#cbd5e1"/>
+              <text x="58" y="65" text-anchor="middle" font-size="6" fill="#facc15" font-family="sans-serif">19° / 10°</text>
+              <text x="58" y="73" text-anchor="middle" font-size="5.5" fill="#60a5fa" font-family="sans-serif">40%</text>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">4–5</span> Temps (Sabadell i Campelles)</h3>
+            <p>Dues pantalles independents amb la temperatura actual i la previsió d'<strong>avui i demà</strong>: icona del temps, màxima, mínima, probabilitat de pluja i descripció curta.</p>
+            <div class="screen-meta">Actualització automàtica cada 30 min (Open-Meteo)</div>
+          </div>
+        </article>
+
+        <!-- 6. Interior -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <text x="40" y="13" text-anchor="middle" font-size="7" font-weight="700" fill="#00dcff" font-family="sans-serif">INTERIOR</text>
+              <text x="40" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="sans-serif">21.3°</text>
+              <text x="40" y="47" text-anchor="middle" font-size="6" fill="#94a3b8" font-family="sans-serif">Humitat</text>
+              <text x="40" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#00dcff" font-family="sans-serif">48 %</text>
+              <text x="40" y="66" text-anchor="middle" font-size="5.5" fill="#94a3b8" font-family="sans-serif">Pressió</text>
+              <text x="40" y="75" text-anchor="middle" font-size="8" font-weight="700" fill="#4ade80" font-family="sans-serif">1016 hPa</text>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">6</span> Interior</h3>
+            <p>Lectures reals de l'habitació amb el sensor BME280: <strong>temperatura</strong> (°C), <strong>humitat</strong> (%) i <strong>pressió atmosfèrica</strong> (hPa). La temperatura es pot calibrar des del portal d'administració.</p>
+            <div class="screen-meta">Actualització cada 5 segons</div>
+          </div>
+        </article>
+
+        <!-- 7. Lluna -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <text x="40" y="12" text-anchor="middle" font-size="7" font-weight="700" fill="#00dcff" font-family="sans-serif">LLUNA</text>
+              <circle cx="40" cy="31" r="14" fill="#262a3a" stroke="#5a5f73" stroke-width="0.8"/>
+              <path d="M40,17 A14,14 0 0,1 40,45 A6,14 0 0,0 40,17 Z" fill="#f0ebc8"/>
+              <text x="40" y="55" text-anchor="middle" font-size="6.5" fill="#facc15" font-family="sans-serif">Gibosa creixent</text>
+              <text x="20" y="68" text-anchor="middle" font-size="6.5" fill="#00dcff" font-family="sans-serif">14:22</text>
+              <text x="60" y="68" text-anchor="middle" font-size="6.5" fill="#00dcff" font-family="sans-serif">03:18</text>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">7</span> Lluna</h3>
+            <p>Dibuixa la fase real, el nom, el % il·luminat, les hores de sortida i posta d'avui (per a Sabadell) i els dies que falten per a la pròxima lluna plena i nova.</p>
+            <div class="screen-meta">Calculat localment: funciona fins i tot sense internet</div>
+          </div>
+        </article>
+
+        <!-- 8. Ajustos -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <text x="40" y="13" text-anchor="middle" font-size="7" font-weight="700" fill="#00dcff" font-family="sans-serif">AJUSTOS</text>
+              <g font-size="6" font-family="sans-serif">
+                <text x="7" y="26" fill="#94a3b8">Wi-Fi</text><text x="73" y="26" text-anchor="end" fill="#4ade80">Connectat</text>
+                <text x="7" y="36" fill="#94a3b8">IP</text><text x="73" y="36" text-anchor="end" fill="#fff">192.168.1.42</text>
+                <text x="7" y="46" fill="#94a3b8">Nom</text><text x="73" y="46" text-anchor="end" fill="#fff">mascota.local</text>
+                <text x="7" y="56" fill="#94a3b8">Web</text><text x="73" y="56" text-anchor="end" fill="#4ade80">activa</text>
+                <text x="7" y="66" fill="#94a3b8">Rotació</text><text x="73" y="66" text-anchor="end" fill="#fff">cada 12 s</text>
+              </g>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">8</span> Ajustos</h3>
+            <p>Resum de l'estat del dispositiu: xarxa Wi-Fi, adreça IP, nom <code>.local</code>, estat de la interfície web, rotació, correcció de temperatura, baixa llum i tornada al rellotge.</p>
+            <div class="screen-meta">Mantén el Sensor 2 (esquerra) 1,2 s per obrir el portal</div>
+          </div>
+        </article>
+
+        <!-- 9. Calendari -->
+        <article class="screen-card">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <text x="40" y="12" text-anchor="middle" font-size="7" font-weight="700" fill="#00dcff" font-family="sans-serif">CALENDARI</text>
+              <text x="7" y="24" font-size="6" font-weight="700" fill="#fb923c" font-family="sans-serif">AVUI</text>
+              <line x1="7" y1="27" x2="73" y2="27" stroke="#475569" stroke-width="0.7"/>
+              <circle cx="11" cy="36" r="2.5" fill="#00dcff"/><text x="17" y="38.5" font-size="6.5" fill="#fff" font-family="sans-serif">Sant Jordi</text>
+              <text x="7" y="52" font-size="6" font-weight="700" fill="#fb923c" font-family="sans-serif">DEMÀ</text>
+              <line x1="7" y1="55" x2="73" y2="55" stroke="#475569" stroke-width="0.7"/>
+              <circle cx="11" cy="64" r="2.5" fill="#facc15"/><text x="17" y="66.5" font-size="6.5" fill="#fff" font-family="sans-serif">Esdeveniment</text>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">9</span> Calendari</h3>
+            <p>Mostra les dates assenyalades d'<strong>AVUI</strong> i <strong>DEMÀ</strong> amb codi de color: <span style="color:#16a34a;font-weight:600">aniversaris</span>, <span style="color:#0284c7;font-weight:600">sants</span> i <span style="color:#b45309;font-weight:600">esdeveniments</span>, amb càlcul automàtic dels anys i desplaçament si el nom és llarg.</p>
+            <div class="screen-meta">Es comprova cada 12 h i es guarda en memòria per funcionar offline</div>
+          </div>
+        </article>
+
+        <!-- 10. Joc -->
+        <article class="screen-card" style="grid-column: 1 / -1;">
+          <div class="screen-thumb">
+            <svg viewBox="0 0 80 80">
+              <circle cx="15" cy="18" r="0.9" fill="#94a3b8"/>
+              <circle cx="52" cy="12" r="1.1" fill="#fff"/>
+              <circle cx="67" cy="40" r="0.8" fill="#94a3b8"/>
+              <circle cx="28" cy="68" r="0.9" fill="#cbd5e1"/>
+              <polygon points="10,36 22,40 10,44" fill="#00dcff"/>
+              <polygon points="10,38 5,40 10,42" fill="#fb923c"/>
+              <circle cx="52" cy="30" r="8" fill="#766c62" stroke="#a59b8c" stroke-width="0.8"/>
+              <circle cx="62" cy="57" r="10" fill="#766c62" stroke="#a59b8c" stroke-width="0.8"/>
+              <text x="6" y="12" font-size="6.5" font-weight="700" fill="#fff" font-family="sans-serif">240</text>
+            </svg>
+          </div>
+          <div class="screen-body">
+            <h3><span class="screen-num">10</span> Joc de la nau</h3>
+            <p>Esquiva roques espacials movent la mà sobre el <strong>Sensor 2 (esquerra)</strong>. La velocitat i les roques augmenten progressivament i desa la millor puntuació a la memòria.</p>
+            <div class="screen-meta">Fora de la rotació automàtica per defecte (hi entres manualment; també el pots incloure des de la interfície web)</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERFÍCIE WEB VS PORTAL D'ADMINISTRACIÓ -->
+    <section id="web">
+      <div class="section-head">
+        <h2>Interfície web vs. Portal d'administració</h2>
+        <p>El desPEREtador té <strong>dues pàgines de configuració diferents</strong>. Una serveix per a l'ús diari (alarmes i pantalles) i l'altra per a la configuració tècnica (Wi-Fi, contrasenya, nom i calendari).</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- A) Interfície web -->
+        <div class="mode-card daily">
+          <span class="mode-badge daily">A · Ús diari (al Wi-Fi de casa)</span>
+          <h3>Interfície web</h3>
+          <p style="font-size: 0.91rem; color: var(--ink-2);">És la pàgina que faràs servir habitualment des del mòbil o l'ordinador quan el desPEREtador ja està connectat al teu Wi-Fi.</p>
+          <div class="mode-url">http://mascota.local &nbsp;·&nbsp; http://&lt;IP&gt;</div>
+          <ul>
+            <li><strong>Com s'hi entra:</strong> navegador del mòbil/PC connectat al <em>mateix Wi-Fi</em>. Usuari: <code>admin</code> i la contrasenya que hagis definit al portal.</li>
+            <li><strong>Alarmes:</strong> activar/desactivar, hora i dies de les 3 alarmes.</li>
+            <li><strong>Pantalles visibles:</strong> triar quines pantalles es poden veure i quines entren a la rotació automàtica.</li>
+            <li><strong>Comportament de pantalla:</strong> temps de rotació, tornada automàtica al rellotge i temps d'estalvi de llum.</li>
+          </ul>
+          <div class="callout warn" style="margin-top: auto;">
+            <span class="callout-icon">🔒</span>
+            <div>Si no has definit cap contrasenya al portal d'administració, la interfície web queda desactivada. 8 intents fallits la bloquegen 1 minut.</div>
+          </div>
+        </div>
+
+        <!-- B) Portal d'administració -->
+        <div class="mode-card admin">
+          <span class="mode-badge admin">B · Configuració inicial i tècnica</span>
+          <h3>Portal d'administració</h3>
+          <p style="font-size: 0.91rem; color: var(--ink-2);">Crea una <strong>xarxa Wi-Fi pròpia temporal</strong> per configurar els paràmetres del sistema. S'obre sol el primer cop o manualment quan ho necessitis.</p>
+          <div class="mode-url">Xarxa: Mascota → 192.168.4.1</div>
+          <ul>
+            <li><strong>Com s'hi entra:</strong> connecta el mòbil a la xarxa Wi-Fi <code>Mascota</code> (o el nom personalitzat) i obre <code>http://192.168.4.1</code>.</li>
+            <li><strong>Connexió:</strong> tria el Wi-Fi de casa (2,4 GHz) i introdueix la contrasenya.</li>
+            <li><strong>Seguretat i nom:</strong> defineix o canvia la contrasenya de la interfície web (mín. 6 caràcters) i el nom del dispositiu (<code>nom.local</code>).</li>
+            <li><strong>Ajustos avançats:</strong> URL del fitxer JSON del calendari, correcció de temperatura (°C) i temps inicial de rotació.</li>
+          </ul>
+          <div class="callout info" style="margin-top: auto;">
+            <span class="callout-icon">⏱</span>
+            <div>Es tanca sol als <strong>5 minuts</strong> o en prémer <strong>«Desa i reinicia»</strong>. També pots sortir mantenint el <strong>Sensor 1 (dreta)</strong> o amb <code>BOOT</code> llarg.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Taula comparativa ràpida -->
+      <div class="compare-box">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Què vols fer?</th>
+                <th>On s'ajusta?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Canviar l'hora, activar o triar els dies de les <strong>3 alarmes</strong></td><td><span class="tag s2">Interfície web</span> (o amb els sensors)</td></tr>
+              <tr><td>Triar <strong>quines pantalles</strong> es mostren o quines roten</td><td><span class="tag s2">Interfície web</span></td></tr>
+              <tr><td>Ajustar el temps de <strong>rotació</strong>, tornada al rellotge o <strong>baixa llum</strong></td><td><span class="tag s2">Interfície web</span></td></tr>
+              <tr><td>Canviar el <strong>Wi-Fi</strong> (nou router o contrasenya)</td><td><span class="tag btn-tag">Portal d'administració</span></td></tr>
+              <tr><td>Crear, canviar o esborrar la <strong>contrasenya de la web</strong></td><td><span class="tag btn-tag">Portal d'administració</span></td></tr>
+              <tr><td>Canviar el <strong>nom del dispositiu</strong> (<code>nom.local</code>)</td><td><span class="tag btn-tag">Portal d'administració</span></td></tr>
+              <tr><td>Configurar la <strong>URL del calendari</strong> o la <strong>correcció de temperatura (°C)</strong></td><td><span class="tag btn-tag">Portal d'administració</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Estalvi de llum + Melodies -->
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="card">
+          <h3 style="margin-bottom: 8px;">Estalvi de llum i mode nit</h3>
+          <p style="font-size: 0.91rem; color: var(--ink-2);">
+            Si no detecta cap gest durant <strong>60 s</strong> (ajustable a la interfície web; <code>0</code> = mai), la pantalla baixa al <strong>8 % de brillantor</strong> i mostra els ulls adormits. Només cal apropar la mà o prémer <code>BOOT</code> perquè es desperti (~1,8 s) i mostri el <strong>Rellotge</strong>. De <strong>23:00 a 07:00</strong> la mascota té sempre cara de son.
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 8px;">Melodies de les alarmes</h3>
+          <p style="font-size: 0.91rem; color: var(--ink-2);">
+            Cada matí el desPEREtador tria una melodia a l'atzar de la seva col·lecció interna, evitant repetir la mateixa dues vegades seguides. Si ningú atura ni ajorna l'alarma en <strong>2 minuts</strong>, s'ajorna automàticament 5 minuts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOLUCIÓ DE PROBLEMES -->
+    <section id="problemes">
+      <div class="section-head">
+        <h2>Resolució de problemes</h2>
+        <p>Solucions ràpides als dubtes més habituals.</p>
+      </div>
+
+      <details open>
+        <summary>Com obrir el portal d'administració manualment?</summary>
+        <p>Si has canviat de router, vols canviar la contrasenya de la web, ajustar la correcció de temperatura o posar la URL del calendari, obre el portal manualment amb una d'aquestes dues opcions:</p>
+        <ol>
+          <li><strong>Des de qualsevol pantalla:</strong> mantén premut el botó posterior <strong><code>BOOT</code> durant 5 segons</strong> fins que aparegui <em>«PORTAL WI-FI»</em>.</li>
+          <li><strong>Sense tocar el botó:</strong> ves a la pantalla <strong>Ajustos</strong> i mantén la mà sobre el <strong>Sensor 2 (esquerra) durant 1,2 segons</strong>.</li>
+          <li>Connecta el mòbil a la xarxa Wi-Fi <code>Mascota</code> (o el nom que mostri la pantalla), obre <code>http://192.168.4.1</code>, modifica el que calgui i prem <strong>«Desa i reinicia»</strong>.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>La pantalla es queda en «Sense hora (Wi-Fi?)»</summary>
+        <p>El desPEREtador obté l'hora d'internet (NTP) i la desa al rellotge intern. Mira el punt de dalt a la dreta del rellotge: si és vermell, obre el <strong>portal d'administració</strong> i revisa el nom i la contrasenya de la xarxa (només admet xarxes de <strong>2,4 GHz</strong>).</p>
+      </details>
+
+      <details>
+        <summary>Els sensors canvien de pantalla sols o no responen bé</summary>
+        <p>Assegura't que no hi hagi cap prestatge, làmpada o cable a menys de <strong>30 cm per sobre</strong> dels sensors superiors. Neteja suaument les finestretes dels sensors si hi ha pols. Si continua fallant, desendolla el cable USB-C uns segons i torna'l a connectar per reiniciar.</p>
+      </details>
+
+      <details>
+        <summary>No puc entrar a la interfície web (http://mascota.local)</summary>
+        <p>Comprova que el mòbil o l'ordinador estiguin a la <strong>mateixa xarxa Wi-Fi</strong>. Alguns dispositius no resolen adreces <code>.local</code>: mira la pantalla <strong>Ajustos</strong> i escriu directament la <strong>IP</strong> (per exemple <code>http://192.168.1.42</code>). Recorda que si no has definit contrasenya de web al portal d'administració, aquesta queda desactivada.</p>
+      </details>
+
+      <details>
+        <summary>El Calendari diu «Falta la URL» o no s'actualitza</summary>
+        <p>La URL del fitxer JSON del calendari es configura des del <strong>portal d'administració</strong>. Un cop desada, es comprova cada 12 hores quan hi ha Wi-Fi i l'hora està sincronitzada. Si cau internet, continua mostrant l'última versió guardada en memòria.</p>
+      </details>
+
+      <details>
+        <summary>La temperatura interior sembla una mica alta</summary>
+        <p>És normal que l'electrònica afegeixi algun grau d'escalfor. Obre el <strong>portal d'administració</strong> i ajusta la <strong>«Correcció de temperatura (°C)»</strong> amb un valor negatiu (per exemple <code>-1.5</code>) per igualar-la amb un termòmetre de referència.</p>
+      </details>
+    </section>
+
+    <footer>
+      <span>desPEREtador · Manual d'ús v3</span>
+      <span><a href="manual-impres-a4-diptic.pdf">Descarrega la versió impresa (PDF A4)</a> · <a href="/">carles.perarnau.cat</a></span>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById(target);
+        if (panel) panel.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

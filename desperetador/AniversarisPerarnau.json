@@ -1,0 +1,1278 @@
+{
+  "version": 3,
+  "lastModified": "2026-12-23-1",
+  "events": [
+    {
+      "tipus": "festivitat",
+      "dia": 1,
+      "mes": 1,
+      "descripcio": "Cap d'any"
+    },
+    {
+      "tipus": "sant",
+      "dia": 1,
+      "mes": 1,
+      "persones": [
+        {
+          "nom": "Manel",
+          "rel": "cosí"
+        },
+        {
+          "nom": "Manel",
+          "rel": "germà"
+        }
+      ],
+      "descripcio": "Santoral: Manel (cosí), Manel (germà)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 8,
+      "mes": 1,
+      "persones": [
+        {
+          "nom": "Paula",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Aniversari de Paula (neboda) (1999)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 13,
+      "mes": 1,
+      "persones": [
+        {
+          "nom": "Joan",
+          "rel": "nebot"
+        },
+        {
+          "nom": "Llorenç",
+          "rel": "sogre",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Aniversari de Joan (nebot) (2008), Llorenç † (sogre) (1911)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 16,
+      "mes": 1,
+      "persones": [
+        {
+          "nom": "Maria Mercè",
+          "rel": "germana"
+        }
+      ],
+      "descripcio": "Aniversari de Maria Mercè (germana) (1964)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 17,
+      "mes": 1,
+      "persones": [
+        {
+          "nom": "Antoni",
+          "rel": "nebot"
+        },
+        {
+          "nom": "Antònia",
+          "rel": "cunyada",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Antoni (nebot), Antònia † (cunyada)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 21,
+      "mes": 1,
+      "persones": [
+        {
+          "nom": "Agnès",
+          "rel": "neta"
+        }
+      ],
+      "descripcio": "Santoral: Agnès (neta)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 29,
+      "mes": 1,
+      "any": 2023,
+      "persones": [
+        {
+          "nom": "Lluís",
+          "rel": "cosí del pare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Lluís † (cosí del pare) (2023)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 29,
+      "mes": 1,
+      "any": 2007,
+      "persones": [
+        {
+          "nom": "Carles",
+          "rel": "nebot",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Carles † (nebot) (2007)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 1,
+      "mes": 2,
+      "any": 2014,
+      "persones": [
+        {
+          "nom": "Maria",
+          "rel": "tieta",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Maria † (tieta) (2014)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 2,
+      "mes": 2,
+      "persones": [
+        {
+          "nom": "Bel",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Àjan",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Aniversari de Bel (neboda) (2005), Àjan (neboda) (2005)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 3,
+      "mes": 2,
+      "persones": [
+        {
+          "nom": "Blai",
+          "rel": "net"
+        }
+      ],
+      "descripcio": "Santoral: Blai (net)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 6,
+      "mes": 2,
+      "persones": [
+        {
+          "nom": "Elena",
+          "rel": "nora"
+        }
+      ],
+      "descripcio": "Aniversari de Elena (nora) (1986)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 7,
+      "mes": 2,
+      "persones": [
+        {
+          "nom": "Ricard",
+          "rel": "parella de la neboda"
+        }
+      ],
+      "descripcio": "Santoral: Ricard (parella de la neboda)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 15,
+      "mes": 2,
+      "persones": [
+        {
+          "nom": "Roser",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Aniversari de Roser (cunyada) (1954)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 16,
+      "mes": 2,
+      "any": 2006,
+      "persones": [
+        {
+          "nom": "Carles",
+          "rel": "oncle",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Carles † (oncle) (2006)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 22,
+      "mes": 2,
+      "persones": [
+        {
+          "nom": "Juana",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Aniversari de Juana (neboda) (1999)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 27,
+      "mes": 2,
+      "persones": [
+        {
+          "nom": "Mercè",
+          "rel": "cosina",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Aniversari de Mercè † (cosina) (1952)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 2,
+      "mes": 3,
+      "persones": [
+        {
+          "nom": "Biel",
+          "rel": "netbot"
+        }
+      ],
+      "descripcio": "Aniversari de Biel (netbot) (2026)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 4,
+      "mes": 3,
+      "persones": [
+        {
+          "nom": "tu",
+          "rel": "tu"
+        },
+        {
+          "nom": "Josep Agustí",
+          "rel": "germà"
+        }
+      ],
+      "descripcio": "Aniversari de tu (1949), Josep Agustí (germà) (1960)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 15,
+      "mes": 3,
+      "persones": [
+        {
+          "nom": "Blai",
+          "rel": "net"
+        }
+      ],
+      "descripcio": "Aniversari de Blai (net) (2022)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 17,
+      "mes": 3,
+      "any": 2017,
+      "persones": [
+        {
+          "nom": "Maria",
+          "rel": "mare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Maria † (mare) (2017)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 19,
+      "mes": 3,
+      "persones": [
+        {
+          "nom": "Josep Agustí",
+          "rel": "germà"
+        }
+      ],
+      "descripcio": "Santoral: Josep Agustí (germà)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 27,
+      "mes": 3,
+      "persones": [
+        {
+          "nom": "Encarnació",
+          "rel": "cosina del pare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Aniversari de Encarnació † (cosina del pare) (1923)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 1,
+      "mes": 4,
+      "persones": [
+        {
+          "nom": "Eloi",
+          "rel": "nebot"
+        }
+      ],
+      "descripcio": "Aniversari de Eloi (nebot) (1960)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 5,
+      "mes": 4,
+      "persones": [
+        {
+          "nom": "Joan",
+          "rel": "pare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Aniversari de Joan † (pare) (1922)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 8,
+      "mes": 4,
+      "persones": [
+        {
+          "nom": "Joan",
+          "rel": "germà",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Aniversari de Joan † (germà) (1955)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 9,
+      "mes": 4,
+      "persones": [
+        {
+          "nom": "Júlia",
+          "rel": "neta"
+        }
+      ],
+      "descripcio": "Aniversari de Júlia (neta) (2019)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 17,
+      "mes": 4,
+      "persones": [
+        {
+          "nom": "Jordi",
+          "rel": "germà"
+        }
+      ],
+      "descripcio": "Aniversari de Jordi (germà) (1967)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 23,
+      "mes": 4,
+      "persones": [
+        {
+          "nom": "Jordi",
+          "rel": "germà"
+        }
+      ],
+      "descripcio": "Santoral: Jordi (germà)"
+    },
+    {
+      "tipus": "casament",
+      "dia": 5,
+      "mes": 5,
+      "any": 1948,
+      "persones": [
+        {
+          "nom": "Joan",
+          "rel": "pare",
+          "difunt": 1
+        },
+        {
+          "nom": "Maria",
+          "rel": "mare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Casament de Joan † (pare) i Maria † (mare) (1948)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 14,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Bernat",
+          "rel": "net"
+        }
+      ],
+      "descripcio": "Aniversari de Bernat (net) (2019)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 15,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Aina",
+          "rel": "neta"
+        }
+      ],
+      "descripcio": "Aniversari de Aina (neta) (2022)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 17,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Beatriu",
+          "rel": "muller"
+        }
+      ],
+      "descripcio": "Aniversari de Beatriu (muller) (1949)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 20,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Ester",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Aniversari de Ester (cunyada) (1968)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 22,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Vero",
+          "rel": "nora"
+        }
+      ],
+      "descripcio": "Aniversari de Vero (nora) (1986)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 22,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Júlia",
+          "rel": "neta"
+        }
+      ],
+      "descripcio": "Santoral: Júlia (neta)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 24,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Maria",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Aniversari de Maria (neboda) (1985)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 29,
+      "mes": 5,
+      "persones": [
+        {
+          "nom": "Maria Teresa",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Aniversari de Maria Teresa (cunyada) (1971)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 4,
+      "mes": 6,
+      "persones": [
+        {
+          "nom": "Maria Dolors",
+          "rel": "germana"
+        }
+      ],
+      "descripcio": "Aniversari de Maria Dolors (germana) (1962)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 21,
+      "mes": 6,
+      "persones": [
+        {
+          "nom": "Lluís",
+          "rel": "cosí del pare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Lluís † (cosí del pare)"
+    },
+    {
+      "tipus": "casament",
+      "dia": 24,
+      "mes": 6,
+      "any": 2018,
+      "persones": [
+        {
+          "nom": "Eloi",
+          "rel": "nebot"
+        },
+        {
+          "nom": "Maria Mercè",
+          "rel": "germana"
+        }
+      ],
+      "descripcio": "Casament de Eloi (nebot) i Maria Mercè (germana) (2018)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 24,
+      "mes": 6,
+      "persones": [
+        {
+          "nom": "Joan",
+          "rel": "nebot"
+        },
+        {
+          "nom": "Juana",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Àjan",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Joan",
+          "rel": "germà",
+          "difunt": 1
+        },
+        {
+          "nom": "Joan",
+          "rel": "pare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Joan (nebot), Juana (neboda), Àjan (neboda), Joan † (germà), Joan † (pare)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 25,
+      "mes": 6,
+      "persones": [
+        {
+          "nom": "Guillem",
+          "rel": "fill"
+        }
+      ],
+      "descripcio": "Santoral: Guillem (fill)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 29,
+      "mes": 6,
+      "persones": [
+        {
+          "nom": "tu",
+          "rel": "tu"
+        },
+        {
+          "nom": "Pau",
+          "rel": "fill de cosí"
+        },
+        {
+          "nom": "Paula",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Santoral: tu, Pau (fill de cosí), Paula (neboda)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 2,
+      "mes": 7,
+      "persones": [
+        {
+          "nom": "Aina",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Aniversari de Aina (neboda) (2002)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 4,
+      "mes": 7,
+      "persones": [
+        {
+          "nom": "Bel",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Berta",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Santoral: Bel (neboda), Berta (neboda)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 12,
+      "mes": 7,
+      "persones": [
+        {
+          "nom": "Vero",
+          "rel": "nora"
+        }
+      ],
+      "descripcio": "Santoral: Vero (nora)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 23,
+      "mes": 7,
+      "persones": [
+        {
+          "nom": "Mar",
+          "rel": "netboda"
+        }
+      ],
+      "descripcio": "Aniversari de Mar (netboda) (2022)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 25,
+      "mes": 7,
+      "persones": [
+        {
+          "nom": "Jaume",
+          "rel": "nebot"
+        }
+      ],
+      "descripcio": "Santoral: Jaume (nebot)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 26,
+      "mes": 7,
+      "persones": [
+        {
+          "nom": "Aina",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Aina",
+          "rel": "neta"
+        }
+      ],
+      "descripcio": "Santoral: Aina (neboda), Aina (neta)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 29,
+      "mes": 7,
+      "persones": [
+        {
+          "nom": "Beatriu",
+          "rel": "muller"
+        },
+        {
+          "nom": "Tiu",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Beatriu",
+          "rel": "sogra",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Beatriu (muller), Tiu (neboda), Beatriu † (sogra)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 1,
+      "mes": 8,
+      "persones": [
+        {
+          "nom": "Feliu",
+          "rel": "tiet",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Feliu † (tiet)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 2,
+      "mes": 8,
+      "any": 1976,
+      "persones": [
+        {
+          "nom": "Llorenç",
+          "rel": "sogre",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Llorenç † (sogre) (1976)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 10,
+      "mes": 8,
+      "persones": [
+        {
+          "nom": "Maria",
+          "rel": "mare",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Aniversari de Maria † (mare) (1924)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 10,
+      "mes": 8,
+      "persones": [
+        {
+          "nom": "Llorenç",
+          "rel": "nebot",
+          "difunt": 1
+        },
+        {
+          "nom": "Llorenç",
+          "rel": "sogre",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Llorenç † (nebot), Llorenç † (sogre)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 11,
+      "mes": 8,
+      "persones": [
+        {
+          "nom": "Agnès",
+          "rel": "neta"
+        }
+      ],
+      "descripcio": "Aniversari de Agnès (neta) (2017)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 15,
+      "mes": 8,
+      "persones": [
+        {
+          "nom": "Alba",
+          "rel": "filla de cosina"
+        },
+        {
+          "nom": "Mar",
+          "rel": "netboda"
+        },
+        {
+          "nom": "Maria",
+          "rel": "filla de cosí"
+        },
+        {
+          "nom": "Maria",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Maria",
+          "rel": "neboda"
+        },
+        {
+          "nom": "Maria",
+          "rel": "mare",
+          "difunt": 1
+        },
+        {
+          "nom": "Maria",
+          "rel": "tieta",
+          "difunt": 1
+        },
+        {
+          "nom": "Maria",
+          "rel": "tieta",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Alba (filla de cosina), Mar (netboda), Maria (filla de cosí), Maria (neboda), Maria (neboda), Maria † (mare), Maria † (tieta), Maria † (tieta)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 18,
+      "mes": 8,
+      "persones": [
+        {
+          "nom": "Elena",
+          "rel": "nora"
+        },
+        {
+          "nom": "Helena",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Santoral: Elena (nora), Helena (neboda)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 20,
+      "mes": 8,
+      "persones": [
+        {
+          "nom": "Bernat",
+          "rel": "net"
+        }
+      ],
+      "descripcio": "Santoral: Bernat (net)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 8,
+      "mes": 9,
+      "persones": [
+        {
+          "nom": "Meritxell",
+          "rel": "filla de neboda"
+        }
+      ],
+      "descripcio": "Santoral: Meritxell (filla de neboda)"
+    },
+    {
+      "tipus": "festivitat",
+      "dia": 11,
+      "mes": 9,
+      "descripcio": "Diada Nacional de Catalunya"
+    },
+    {
+      "tipus": "sant",
+      "dia": 15,
+      "mes": 9,
+      "persones": [
+        {
+          "nom": "Maria Dolors",
+          "rel": "germana"
+        }
+      ],
+      "descripcio": "Santoral: Maria Dolors (germana)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 24,
+      "mes": 9,
+      "persones": [
+        {
+          "nom": "Maria Mercè",
+          "rel": "germana"
+        },
+        {
+          "nom": "Mercè",
+          "rel": "cosina",
+          "difunt": 1
+        },
+        {
+          "nom": "Mercè",
+          "rel": "àvia",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Maria Mercè (germana), Mercè † (cosina), Mercè † (àvia)"
+    },
+    {
+      "tipus": "casament",
+      "dia": 27,
+      "mes": 9,
+      "any": 2013,
+      "persones": [
+        {
+          "nom": "Elena",
+          "rel": "nora"
+        },
+        {
+          "nom": "Guillem",
+          "rel": "fill"
+        }
+      ],
+      "descripcio": "Casament de Elena (nora) i Guillem (fill) (2013)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 29,
+      "mes": 9,
+      "persones": [
+        {
+          "nom": "Biel",
+          "rel": "netbot"
+        },
+        {
+          "nom": "Miquel",
+          "rel": "nebot"
+        },
+        {
+          "nom": "Miquel",
+          "rel": "cunyat",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Biel (netbot), Miquel (nebot), Miquel † (cunyat)"
+    },
+    {
+      "tipus": "casament",
+      "dia": 30,
+      "mes": 9,
+      "any": 1976,
+      "persones": [
+        {
+          "nom": "Manel",
+          "rel": "germà"
+        },
+        {
+          "nom": "Roser",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Casament de Manel (germà) i Roser (cunyada) (1976)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 1,
+      "mes": 10,
+      "persones": [
+        {
+          "nom": "Ricard",
+          "rel": "parella de la neboda"
+        }
+      ],
+      "descripcio": "Aniversari de Ricard (parella de la neboda) (1993)"
+    },
+    {
+      "tipus": "event",
+      "dia": 1,
+      "mes": 10,
+      "descripcio": "Referendum (2017)"
+    },
+    {
+      "tipus": "casament",
+      "dia": 2,
+      "mes": 10,
+      "any": 1999,
+      "persones": [
+        {
+          "nom": "Carles",
+          "rel": "germà"
+        },
+        {
+          "nom": "Maria Teresa",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Casament de Carles (germà) i Maria Teresa (cunyada) (1999)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 7,
+      "mes": 10,
+      "persones": [
+        {
+          "nom": "Roser",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Santoral: Roser (cunyada)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 15,
+      "mes": 10,
+      "persones": [
+        {
+          "nom": "Maria Teresa",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Santoral: Maria Teresa (cunyada)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 19,
+      "mes": 10,
+      "persones": [
+        {
+          "nom": "Ita",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Aniversari de Ita (cunyada) (1960)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 19,
+      "mes": 10,
+      "any": 2011,
+      "persones": [
+        {
+          "nom": "Mercè",
+          "rel": "cosina",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Mercè † (cosina) (2011)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 22,
+      "mes": 10,
+      "persones": [
+        {
+          "nom": "Martí",
+          "rel": "fill"
+        }
+      ],
+      "descripcio": "Aniversari de Martí (fill) (1988)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 24,
+      "mes": 10,
+      "any": 2025,
+      "persones": [
+        {
+          "nom": "Maria",
+          "rel": "tieta",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Maria † (tieta) (2025)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 26,
+      "mes": 10,
+      "persones": [
+        {
+          "nom": "Carles",
+          "rel": "germà"
+        }
+      ],
+      "descripcio": "Aniversari de Carles (germà) (1968)"
+    },
+    {
+      "tipus": "festivitat",
+      "dia": 1,
+      "mes": 11,
+      "descripcio": "Tots Sants"
+    },
+    {
+      "tipus": "sant",
+      "dia": 4,
+      "mes": 11,
+      "persones": [
+        {
+          "nom": "Carles",
+          "rel": "germà"
+        },
+        {
+          "nom": "Carles",
+          "rel": "nebot",
+          "difunt": 1
+        },
+        {
+          "nom": "Carles",
+          "rel": "oncle",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Santoral: Carles (germà), Carles † (nebot), Carles † (oncle)"
+    },
+    {
+      "tipus": "event",
+      "dia": 9,
+      "mes": 11,
+      "descripcio": "Procés Participatiu (2014)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 11,
+      "mes": 11,
+      "persones": [
+        {
+          "nom": "Martí",
+          "rel": "fill"
+        }
+      ],
+      "descripcio": "Santoral: Martí (fill)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 15,
+      "mes": 11,
+      "persones": [
+        {
+          "nom": "Guillem",
+          "rel": "fill"
+        }
+      ],
+      "descripcio": "Aniversari de Guillem (fill) (1986)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 16,
+      "mes": 11,
+      "persones": [
+        {
+          "nom": "Ita",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Santoral: Ita (cunyada)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 17,
+      "mes": 11,
+      "any": 1986,
+      "persones": [
+        {
+          "nom": "Joan",
+          "rel": "germà",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Joan † (germà) (1986)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 20,
+      "mes": 11,
+      "persones": [
+        {
+          "nom": "Berta",
+          "rel": "neboda"
+        }
+      ],
+      "descripcio": "Aniversari de Berta (neboda) (1989)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 26,
+      "mes": 11,
+      "persones": [
+        {
+          "nom": "Eloi",
+          "rel": "nebot"
+        }
+      ],
+      "descripcio": "Aniversari de Eloi (nebot) (2009)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 1,
+      "mes": 12,
+      "persones": [
+        {
+          "nom": "Eloi",
+          "rel": "nebot"
+        },
+        {
+          "nom": "Eloi",
+          "rel": "nebot"
+        }
+      ],
+      "descripcio": "Santoral: Eloi (nebot), Eloi (nebot)"
+    },
+    {
+      "tipus": "sant",
+      "dia": 8,
+      "mes": 12,
+      "persones": [
+        {
+          "nom": "Ester",
+          "rel": "cunyada"
+        }
+      ],
+      "descripcio": "Santoral: Ester (cunyada)"
+    },
+    {
+      "tipus": "aniversari",
+      "dia": 12,
+      "mes": 12,
+      "persones": [
+        {
+          "nom": "Manel",
+          "rel": "germà"
+        }
+      ],
+      "descripcio": "Aniversari de Manel (germà) (1952)"
+    },
+    {
+      "tipus": "casament",
+      "dia": 12,
+      "mes": 12,
+      "any": 1975,
+      "persones": [
+        {
+          "nom": "tu",
+          "rel": "tu"
+        },
+        {
+          "nom": "Beatriu",
+          "rel": "muller"
+        }
+      ],
+      "descripcio": "Casament de tu i Beatriu (muller) (1975)"
+    },
+    {
+      "tipus": "defuncio",
+      "dia": 19,
+      "mes": 12,
+      "any": 2008,
+      "persones": [
+        {
+          "nom": "Feliu",
+          "rel": "tiet",
+          "difunt": 1
+        }
+      ],
+      "descripcio": "Defunció de Feliu † (tiet) (2008)"
+    },
+    {
+      "tipus": "festivitat",
+      "dia": 25,
+      "mes": 12,
+      "descripcio": "Nadal"
+    },
+    {
+      "tipus": "festivitat",
+      "dia": 26,
+      "mes": 12,
+      "descripcio": "Sant Esteve"
+    }
+  ]
+}
