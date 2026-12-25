@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "lastModified": "2026-12-26-2",
+  "lastModified": "2026-12-26-3",
   "events": [
     {
       "tipus": "festivitat",
@@ -1273,6 +1273,12 @@
       "dia": 26,
       "mes": 12,
       "descripcio": "Sant Esteve 2"
+    },
+    {
+      "tipus": "festivitat",
+      "dia": 28,
+      "mes": 12,
+      "descripcio": "Sants Inocents"
     }
   ]
 }
