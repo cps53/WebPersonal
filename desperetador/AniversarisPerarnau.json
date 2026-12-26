@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "lastModified": "2026-12-26-3",
+  "lastModified": "2026-12-26-4",
   "events": [
     {
       "tipus": "festivitat",
@@ -1272,7 +1272,7 @@
       "tipus": "festivitat",
       "dia": 26,
       "mes": 12,
-      "descripcio": "Sant Esteve 2"
+      "descripcio": "Sant Esteve"
     },
     {
       "tipus": "festivitat",
